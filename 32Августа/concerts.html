@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Концерты · 32 Августа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Oswald:wght@400;600;700&family=Permanent+Marker&family=Caveat:wght@500;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050506;
+      --ink: #ffffff;
+      --muted: #9a9a9f;
+      --accent: #17a85b;
+      --line: rgba(255,255,255,0.14);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Oswald', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    .wall {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(700px 420px at 20% 20%, rgba(23,168,91,0.14), transparent 70%),
+        radial-gradient(700px 420px at 80% 80%, rgba(255,255,255,0.06), transparent 70%),
+        #0a0a0c;
+    }
+
+    .wall::before {
+      content: "";
+      position: fixed;
+      inset: -20px;
+      z-index: 0;
+      background: url("logo.png") center / cover no-repeat;
+      filter: blur(12px) brightness(0.5) saturate(1.1);
+      transform: scale(1.0);
+      pointer-events: none;
+    }
+
+    .wall::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(700px 420px at 12% 8%, rgba(255,255,255,0.05), transparent 60%),
+        radial-gradient(700px 420px at 88% 92%, rgba(23,168,91,0.08), transparent 60%),
+        linear-gradient(180deg, rgba(5,5,6,0.35) 0%, rgba(5,5,6,0.55) 50%, rgba(2,2,3,0.75) 100%);
+    }
+
+    /* КАПЛИ */
+    .drops-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .splash {
+      position: absolute;
+      pointer-events: none;
+      fill: #eaeae4;
+      opacity: 0.14;
+      filter: drop-shadow(0 0 30px rgba(23,168,91,0.55));
+      transform-origin: center;
+    }
+
+    .splash-1 { width: 320px; top: -30px; right: -80px; transform: rotate(20deg); opacity: 0.16; }
+    .splash-2 { width: 260px; top: 520px; left: -80px; transform: rotate(-15deg); opacity: 0.14; }
+    .splash-3 { width: 360px; top: 1100px; right: -110px; transform: rotate(12deg); opacity: 0.12; }
+    .splash-4 { width: 220px; top: 1600px; left: -60px; transform: rotate(-8deg); opacity: 0.14; }
+
+    .wrap {
+      position: relative;
+      z-index: 3;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Bungee', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .topbar .brand span { color: var(--accent); }
+    .topbar .brand img { height: 40px; width: auto; display: block; }
+
+    .topbar .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .topbar .nav a {
+      position: relative;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .topbar .nav a:hover {
+      color: var(--ink);
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+    .topbar .nav a.active {
+      color: var(--accent);
+      border-color: rgba(23,168,91,0.45);
+      background: rgba(23,168,91,0.08);
+    }
+
+    .page-title { padding: 60px 0 10px; }
+    .page-title .kicker {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .page-title h1 {
+      font-family: 'Bungee', sans-serif;
+      font-size: clamp(40px, 8vw, 96px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-shadow: 5px 5px 0 rgba(0,0,0,0.85), 0 0 40px rgba(23,168,91,0.15);
+    }
+
+    .section { margin-top: 50px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-family: 'Bungee', sans-serif;
+      font-size: clamp(22px, 3.6vw, 36px);
+      text-transform: uppercase;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.8);
+    }
+    .section-head .num {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Будущие */
+    .future {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+      justify-content: start;
+      align-items: start;
+    }
+
+    .event {
+      border: 1px solid var(--line);
+      background: rgba(8,8,10,0.55);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      max-width: 340px;
+    }
+    .event:hover {
+      border-color: rgba(23,168,91,0.5);
+      transform: translateY(-3px);
+    }
+
+    /* Афиша — ссылка */
+    .event .photo {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+      background: #0b0b0d;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .event .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(0.05) contrast(1.05);
+      transition: filter 0.25s ease, transform 0.4s ease;
+    }
+    .event .photo:hover img {
+      filter: grayscale(0) contrast(1.05);
+      transform: scale(1.03);
+    }
+
+    /* подсказка «пост в VK» */
+    .event .photo::after {
+      content: "Пост в VK →";
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      font-family: 'Bungee', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #04120a;
+      background: linear-gradient(180deg, #3af08c 0%, #17a85b 50%, #0b5f33 100%);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .event .photo:hover::after { opacity: 1; }
+
+    .event .body { padding: 16px 18px 20px; }
+    .event .date {
+      font-family: 'Bungee', sans-serif;
+      font-size: 15px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .event .title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 18px;
+      margin-top: 8px;
+      color: var(--ink);
+    }
+    .event .place {
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .event .organizer {
+      margin-top: 10px;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .event .organizer a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(23,168,91,0.5);
+    }
+    .event .organizer a:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* Coming soon */
+    .soon-card {
+      max-width: 340px;
+      min-height: 320px;
+      border: 1px dashed rgba(255,255,255,0.25);
+      background: rgba(8,8,10,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 30px 22px;
+      text-align: center;
+      transform: rotate(1.2deg);
+      box-shadow: 6px 8px 0 rgba(0,0,0,0.6);
+    }
+    .soon-card .soon-title {
+      font-family: 'Rubik Mono One', sans-serif;
+      font-size: clamp(22px, 3vw, 30px);
+      text-transform: uppercase;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 rgba(23,168,91,0.55);
+      line-height: 1.1;
+    }
+    .soon-card .soon-sub {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .soon-card .soon-dots {
+      font-family: 'Rubik Mono One', sans-serif;
+      font-size: 26px;
+      color: var(--accent);
+      letter-spacing: 6px;
+      animation: blink 1.4s infinite ease-in-out;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Декор галереи */
+    .gallery-decor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 18px;
+      pointer-events: none;
+    }
+    .decor-smiley {
+      width: clamp(80px, 12vw, 140px);
+      height: auto;
+      transform: rotate(-6deg);
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,0.55));
+    }
+    .decor-32 {
+      font-family: 'Bungee', sans-serif;
+      font-size: clamp(40px, 7vw, 86px);
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--accent);
+      text-shadow: 4px 4px 0 rgba(23,168,91,0.35);
+      transform: rotate(5deg);
+      letter-spacing: 0.04em;
+    }
+
+    /* Галерея */
+    .gallery-scroll {
+      max-height: 560px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 8px;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .gallery-scroll::-webkit-scrollbar { width: 8px; }
+    .gallery-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+    .gallery-scroll::-webkit-scrollbar-thumb { background: rgba(23,168,91,0.5); border-radius: 4px; }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .shot {
+      scroll-snap-align: start;
+      border: 1px solid var(--line);
+      background: #0b0b0d;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 420px;
+    }
+    .shot:hover {
+      border-color: rgba(23,168,91,0.6);
+      transform: translateY(-3px);
+    }
+
+    .shot .img-wrap {
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0b0b0d;
+    }
+    .shot.portrait .img-wrap { aspect-ratio: 4 / 5; }
+
+    .shot .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.25) contrast(1.08);
+      transition: filter 0.3s ease, transform 0.45s ease;
+    }
+    .shot:hover .img-wrap img {
+      filter: grayscale(0) contrast(1.05);
+      transform: scale(1.05);
+    }
+
+    .scroll-hint {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    footer {
+      margin-top: 70px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-family: 'Permanent Marker', cursive;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer b { color: var(--ink); }
+
+    .back {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'Bungee', sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #04120a;
+      background: linear-gradient(180deg, #3af08c 0%, #17a85b 50%, #0b5f33 100%);
+      padding: 13px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.55),
+        inset 0 -2px 3px rgba(0,0,0,0.4),
+        0 3px 0 #000,
+        0 6px 16px rgba(0,0,0,0.55);
+      transition: transform 0.09s ease, box-shadow 0.09s ease;
+    }
+    .back:hover { transform: translateY(-2px); }
+    .back:active { transform: translateY(3px); box-shadow: inset 0 3px 6px rgba(0,0,0,0.7); }
+
+    /* Лайтбокс */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.92);
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border: 2px solid rgba(255,255,255,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      cursor: default;
+      user-select: none;
+    }
+
+    .lightbox .lb-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(10,10,12,0.7);
+      color: #fff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .lightbox .lb-btn:hover {
+      background: rgba(23,168,91,0.8);
+      transform: translateY(-50%) scale(1.05);
+    }
+    .lightbox .lb-prev { left: 16px; }
+    .lightbox .lb-next { right: 16px; }
+
+    .lightbox .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(10,10,12,0.7);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .lightbox .lb-close:hover { background: rgba(23,168,91,0.8); }
+
+    .lightbox .lb-counter {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Permanent Marker', cursive;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 16px 16px 60px; }
+      .topbar .brand { font-size: 13px; }
+      .topbar .brand img { height: 32px; }
+      .topbar .nav a { font-size: 12px; padding: 7px 10px; }
+      .future { grid-template-columns: 1fr; justify-content: center; }
+      .event, .soon-card { max-width: 100%; }
+      .gallery-scroll { max-height: 520px; }
+      .shot { max-width: 100%; }
+      .gallery-decor-row { gap: 10px; }
+      .decor-smiley { width: 70px; }
+      .decor-32 { font-size: 44px; }
+      footer { flex-direction: column; }
+      .splash-1 { width: 200px; right: -60px; opacity: 0.12; }
+      .splash-2 { width: 180px; left: -60px; opacity: 0.12; }
+      .splash-3 { width: 220px; right: -70px; opacity: 0.1; }
+      .splash-4 { width: 140px; left: -40px; opacity: 0.12; }
+      .lightbox .lb-btn { width: 38px; height: 38px; font-size: 18px; }
+      .lightbox .lb-prev { left: 8px; }
+      .lightbox .lb-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wall">
+
+  <div class="drops-layer" aria-hidden="true">
+    <svg class="splash splash-1" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <path d="M60 120 C 100 60, 180 70, 220 110 C 250 140, 260 180, 240 220 C 230 250, 210 270, 200 300 L 195 360 C 192 375, 180 375, 178 360 L 175 300 C 165 270, 140 250, 120 220 C 90 180, 40 160, 60 120 Z"/>
+      <circle cx="90" cy="90" r="8"/><circle cx="130" cy="60" r="5"/>
+      <circle cx="170" cy="50" r="7"/><circle cx="250" cy="90" r="6"/>
+      <circle cx="280" cy="140" r="9"/><circle cx="300" cy="200" r="5"/>
+    </svg>
+
+    <svg class="splash splash-2" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <path d="M120 180 C 140 140, 200 130, 240 160 C 280 190, 290 240, 260 280 C 240 300, 210 310, 190 300 C 170 290, 150 270, 130 240 C 110 210, 110 200, 120 180 Z"/>
+      <circle cx="80" cy="150" r="6"/><circle cx="60" cy="200" r="4"/>
+      <circle cx="100" cy="110" r="5"/><circle cx="150" cy="90" r="7"/>
+    </svg>
+
+    <svg class="splash splash-3" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <path d="M80 120 C 140 80, 220 70, 300 100 C 340 120, 350 180, 320 230 C 280 290, 200 300, 140 280 C 100 260, 70 220, 60 180 C 50 150, 60 130, 80 120 Z"/>
+      <circle cx="70" cy="100" r="8"/><circle cx="110" cy="70" r="6"/>
+      <circle cx="160" cy="50" r="9"/><circle cx="230" cy="60" r="5"/>
+    </svg>
+
+    <svg class="splash splash-4" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <path d="M180 120 C 220 120, 250 150, 250 190 C 250 230, 230 260, 210 290 L 200 370 C 198 380, 190 380, 188 370 L 178 290 C 160 260, 140 230, 140 190 C 140 150, 160 120, 180 120 Z"/>
+      <circle cx="160" cy="100" r="5"/><circle cx="200" cy="90" r="7"/>
+      <circle cx="240" cy="100" r="4"/><circle cx="270" cy="140" r="6"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="logo.jpg" alt="32 Августа" onerror="this.style.display='none'">
+        32 <span>Августа</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a class="active" href="concerts.html">Концерты</a>
+      </nav>
+    </header>
+
+    <div class="page-title">
+      <span class="kicker">живые выступления</span>
+      <h1>Концерты</h1>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Будущие</h2>
+        <span class="num">01</span>
+      </div>
+      <div class="future">
+        <div class="event">
+          <a class="photo" href="https://vk.ru/wall-236455900_97" target="_blank" rel="noopener" title="Открыть пост о концерте в VK">
+            <img src="afisha.jpg" alt="Афиша Rock Ёлка">
+          </a>
+          <div class="body">
+            <div class="date">3 января · 18:00</div>
+            <div class="title">Фестиваль «Rock Ёлка»</div>
+            <div class="place">Центр «Ирис», мкр. Королёва, 6А, Старый Оскол</div>
+            <div class="organizer">
+              Организатор: <a href="https://vk.ru/aglaomorpha" target="_blank" rel="noopener">@aglaomorpha</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="soon-card">
+          <div class="soon-title">Coming soon...</div>
+          <div class="soon-dots">•••</div>
+          <div class="soon-sub">следующие концерты скоро</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Прошедшие концерты</h2>
+        <span class="num">02</span>
+      </div>
+
+      <div class="gallery-decor-row" aria-hidden="true">
+        <svg class="decor-smiley" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="spray2" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+            <linearGradient id="grn2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5fe39a"/>
+              <stop offset="50%" stop-color="#17a85b"/>
+              <stop offset="100%" stop-color="#0f7a40"/>
+            </linearGradient>
+          </defs>
+
+          <g filter="url(#spray2)" fill="url(#grn2)">
+            <rect x="100" y="60" width="26" height="110" rx="13"/>
+            <rect x="170" y="66" width="26" height="104" rx="13"/>
+          </g>
+
+          <g filter="url(#spray2)" fill="none" stroke="url(#grn2)" stroke-width="26" stroke-linecap="round">
+            <path d="M70 190 C 110 250, 190 250, 232 190"/>
+          </g>
+
+          <g filter="url(#spray2)" fill="url(#grn2)">
+            <rect x="84" y="200" width="22" height="90" rx="11"/>
+          </g>
+        </svg>
+
+        <div class="decor-32">32</div>
+      </div>
+
+      <div class="gallery-scroll">
+        <div class="gallery" id="gallery">
+          <div class="shot portrait">
+            <div class="img-wrap">
+              <img src="photo1.jpg" alt="Фото с концерта" data-full="photo1.jpg">
+            </div>
+          </div>
+          <div class="shot portrait">
+            <div class="img-wrap">
+              <img src="photo2.jpg" alt="Фото с концерта" data-full="photo2.jpg">
+            </div>
+          </div>
+          <div class="shot portrait">
+            <div class="img-wrap">
+              <img src="photo3.jpg" alt="Фото с концерта" data-full="photo3.jpg">
+            </div>
+          </div>
+          <div class="shot portrait">
+            <div class="img-wrap">
+              <img src="photo4.jpg" alt="Фото с концерта" data-full="photo4.jpg">
+            </div>
+          </div>
+          <div class="shot portrait">
+            <div class="img-wrap">
+              <img src="photo5.jpg" alt="Фото с концерта" data-full="photo5.jpg">
+            </div>
+          </div>
+          <div class="shot">
+            <div class="img-wrap">
+              <img src="photo6.jpg" alt="Фото с концерта" data-full="photo6.jpg">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint">листай вниз ↓</div>
+    </div>
+
+    <footer>
+      <span><b>32 Августа</b> · Старый Оскол</span>
+      <span>фанк-рок · 2026</span>
+    </footer>
+
+  </div>
+</div>
+
+<a class="back" href="index.html">← На главную</a>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext">›</button>
+  <div class="lb-counter" id="lbCounter">1 / 6</div>
+</div>
+
+<script>
+  (function(){
+    const allImages = Array.from(document.querySelectorAll('img[data-full]'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbClose = document.getElementById('lbClose');
+
+    let current = 0;
+
+    function show(index) {
+      current = (index + allImages.length) % allImages.length;
+      const img = allImages[current];
+      lbImg.src = img.dataset.full || img.src;
+      lbImg.alt = img.alt;
+      lbCounter.textContent = (current + 1) + ' / ' + allImages.length;
+    }
+
+    function open(index) {
+      show(index);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    allImages.forEach(function(img, index){
+      const clickable = img.closest('.shot') || img;
+      clickable.addEventListener('click', function(){ open(index); });
+    });
+
+    lbPrev.addEventListener('click', function(e){ e.stopPropagation(); show(current - 1); });
+    lbNext.addEventListener('click', function(e){ e.stopPropagation(); show(current + 1); });
+    lbClose.addEventListener('click', close);
+
+    lightbox.addEventListener('click', function(e){
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    let startX = 0;
+    lightbox.addEventListener('touchstart', function(e){
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', function(e){
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) {
+        if (dx > 0) show(current - 1);
+        else show(current + 1);
+      }
+    }, { passive: true });
+  })();
+</script>
+
+</body>
+</html>>
